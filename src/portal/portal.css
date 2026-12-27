@@ -54,3 +54,17 @@
   .qp-content label { flex-direction:column; align-items:start; gap:2px }
   .qp-content header button { align-self:end }
 }
+.qp-story { border-top:1px solid var(--line); padding:14px 0 }
+.qp-story summary { cursor:pointer; color:var(--dark); font-size:1.08rem }
+.qp-story summary small { display:inline; font-weight:600; margin-right:14px }
+.qp-story summary:hover strong { text-decoration:underline }
+.qp-story p { margin:14px 0 0; max-width:72ch; line-height:1.8 }
+.qp-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:14px; margin:20px 0 }
+.qp-stats .qp-panel { padding:16px; color:var(--dark); border-bottom:3px solid var(--gold) }
+.qp-stats strong { display:block; color:var(--navy); font-size:1.8rem }
+.qp-stats a:hover { background:#eaf3fc }
+.qp-filters { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:16px }
+.qp-filters input[type=search] { flex:1 1 210px; min-width:0; width:100%; padding:12px; font:inherit; border:1px solid var(--blue); border-radius:6px }
+.qp-filters label { display:flex; align-items:center; gap:6px }
+.qp .qp-story summary small:last-child { display:block; margin-top:4px }
+.qp .qp-row { overflow-wrap:anywhere }

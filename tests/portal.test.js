@@ -68,3 +68,15 @@ test('feature switches override access including owner actions',async()=>{
   const disabled=demo({...firm,features:{...firm.features,portal:false}});
   await assert.rejects(disabled.login(firm.owner.id));
 });
+test('Diptimayee has standard access and three demo assignments',async()=>{
+  const service=demo();
+  await service.login('diptimayee');
+  const {user,records,canGrant}=await service.snapshot();
+  assert.equal(user.role,Role.ASSOCIATE);
+  assert.equal(user.isAdmin,false);
+  assert.equal(canGrant,false);
+  const mine=records.filter(m=>m.assigneeId===user.id);
+  assert.deepEqual(mine.map(m=>m.id),['DEMO-111','DEMO-112','DEMO-113']);
+  assert.equal(mine.filter(m=>m.hearing).length,2);
+  assert.equal(mine.filter(m=>m.pendingReview).length,1);
+});

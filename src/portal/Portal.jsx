@@ -5,6 +5,8 @@ import {Role} from '../core/access';
 import {mockRepositories} from '../core/repositories';
 import {portalService} from '../core/services';
 import './portal.css';
+import ArticleLibrary from './ArticleLibrary';
+import {DemoWorkspace,Overview} from './DemoWorkspace';
 
 const icons = {dashboard:LayoutDashboard,articles:Newspaper,cases:BriefcaseBusiness,
   hearings:CalendarDays,approvals:ClipboardCheck,associates:Users,workload:ChartNoAxesColumn,
@@ -50,6 +52,7 @@ function Dashboard({state}) {
       <h2>Welcome, {user.name}</h2>
       <p>{profile(user)} · {pages.length} available sections</p>
     </div>
+    <Overview state={state}/>
     <div className="qp-grid">
       <article className="qp-panel"><h2>Your access</h2>
         <p>{state.canGrant?'You can manage associate admin access.':user.isAdmin?'You have delegated admin access. Only the owner can change permissions.':'You have standard staff access.'}</p>
@@ -77,11 +80,12 @@ function Permissions({state,change,busy}) {
   </section>;
 }
 
-function Workspace({page,state,change,busy}) {
+function Workspace({page,state,change,busy,firm}) {
   if (!page) return <div className="qp-panel">This section is unavailable for your profile. Choose an available section in the menu.</div>;
   if (page.id==='dashboard') return <Dashboard state={state}/>;
+  if (page.id==='articles') return <ArticleLibrary languages={firm.languages}/>;
   if (page.id==='associates') return <Permissions state={state} change={change} busy={busy}/>;
-  return <div className="qp-panel"><h2>Module placeholder</h2><p>{page.label} is planned for a future phase. No records are collected here.</p></div>;
+  return <DemoWorkspace key={page.id} page={page} state={state} firm={firm}/>;
 }
 
 export default function Portal({firm,home}) {
@@ -159,7 +163,7 @@ export default function Portal({firm,home}) {
       <DemoNotice/>
       <main>
         <h1>{page?.label || 'Access unavailable'}</h1>
-        <Workspace {...{page,state,busy}} change={(id,value)=>run(()=>service.setAdmin(id,value))}/>
+        <Workspace {...{page,state,busy,firm}} change={(id,value)=>run(()=>service.setAdmin(id,value))}/>
       </main>
     </div>
   </div>;

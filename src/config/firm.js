@@ -13,5 +13,12 @@ export const firm = {
     {id:'chinmaya', name:'Chinmaya'},
     {id:'bikash', name:'Bikash'},
     {id:'shilpa', name:'Shilpa'},
+    {id:'diptimayee', name:'Diptimayee'},
   ],
+  demoAssignments: {
+    chinmaya:[101,104,107,110],
+    bikash:[102,105,108],
+    shilpa:[103,106,109],
+    diptimayee:[111,112,113],
+  },
 };

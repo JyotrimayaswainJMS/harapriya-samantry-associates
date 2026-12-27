@@ -1,4 +1,5 @@
 import {staffDirectory} from './models.js';
+import {demoMatters} from './demoMatters.js';
 
 /**
  * Async adapter boundary. A REST adapter should derive identity from a server
@@ -12,7 +13,7 @@ import {staffDirectory} from './models.js';
  * @property {()=>Promise<void>} logout
  */
 
-/** @returns {{staff:StaffRepository,session:SessionRepository}} */
+/** @returns {{staff:StaffRepository,session:SessionRepository,matters:{list:()=>Promise<ReturnType<typeof demoMatters>>}}} */
 export function mockRepositories(firm, storage) {
   const {firmId} = firm;
   const prefix = 'quaricorn:demo:v1:'+firmId+':';
@@ -26,6 +27,9 @@ export function mockRepositories(firm, storage) {
     }
   }
   return {
+    matters: {
+      async list() { return demoMatters(firm); },
+    },
     staff: {
       async list() { return staffDirectory(firm,delegates()); },
       async setAdmin(id,enabled) {
