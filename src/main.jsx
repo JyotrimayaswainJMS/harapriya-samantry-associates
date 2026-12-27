@@ -124,6 +124,14 @@ function App(){
   <footer className="footer">
    <div className="wrap footer-inner"><div><strong><Copyright name={t.copyright} lang={lang}/></strong><span>{t.developed}</span></div><div className="footer-links"><button onClick={()=>setModal('disclaimer')}>{t.disclaimer}</button><button onClick={()=>setModal('privacy')}>{t.privacy}</button></div></div>
   </footer>
+  {firm.whatsapp && <a className="whatsapp-chat" href={'https://wa.me/'+firm.whatsapp.replace(/\D/g,'')}
+    target="_blank" rel="noopener noreferrer" title={'WhatsApp · '+firm.whatsapp}>
+    <svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" fill="currentColor">
+      <path fill="none" stroke="currentColor" strokeWidth="2.2" d="M5.1 22.5a12.8 12.8 0 1 1 4.6 4.5L3 29z"/>
+      <path d="M11 8.6c.7 0 1 .1 1.3.8l1.5 3.5c.2.5 0 .9-.3 1.3l-1 1.2c1 2.2 3 4 5.4 4.9l1.6-2c.3-.4.7-.5 1.2-.3l3.4 1.6c.5.2.6.6.5 1.2-.2 2.3-2 3.6-4.2 3.6-4.5 0-12.7-6.6-12.7-12 0-1.7 1.4-3.8 3.3-3.8Z"/>
+    </svg>
+    <span>{lang==='or'?'ଆମ ସହ ଚାଟ୍ କରନ୍ତୁ':'Chat with us'}<small>WhatsApp · {firm.whatsapp}</small></span>
+  </a>}
   <dialog ref={dialogRef} onCancel={()=>setModal(null)} onClose={()=>setModal(null)} onClick={e=>{if(e.target===dialogRef.current)setModal(null)}}>
    <div className="dialog-content"><div className="dialog-head"><h2>{modal==='privacy'?t.privacy:t.disclaimer}</h2><button onClick={()=>setModal(null)} aria-label={t.close}><X/></button></div><p>{modal==='privacy'?t.privacyText:t.disclaimerText}</p><button className="primary-button" onClick={()=>setModal(null)}>{t.close}</button></div>
   </dialog>

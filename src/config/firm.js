@@ -2,6 +2,7 @@ export const firm = {
   firmId: 'hs-associates',
   name: 'Harapriya Samantry & Associates',
   logo: './assets/hs-emblem.png',
+  whatsapp: '+91 9348153726',
   colors: { navy:'#080840', dark:'#003b71', blue:'#98bfe5', gold:'#bf974a' },
   languages: ['en','or'],
   features: {

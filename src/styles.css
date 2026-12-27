@@ -31,3 +31,11 @@
 @media(max-width:1160px){.header-inner{height:76px;gap:12px}.nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;margin:0;padding:13px 18px 20px;box-shadow:0 9px 15px #08084020}.nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100dvh - 76px);overflow-y:auto}.nav a{padding:13px 10px;font-size:1rem;border-bottom:1px solid #e3ebf5}.nav a.active:after{display:none}.menu-toggle{display:flex;padding:6px}.brand{margin-right:auto}section[id]{scroll-margin-top:76px}}
 @media(max-width:760px){.photo-hero .hero-overlay{background:linear-gradient(90deg,#080840df,#08084094)}.photo-hero .hero-inner{min-height:500px;padding:55px 0 87px}.photo-hero h1{font-size:clamp(2.7rem,10vw,4rem)}.photo-hero .hero-sub{max-width:100%}.team-grid{grid-template-columns:1fr;gap:27px}.team-photo{height:270px}}
 .staff-entry{display:inline-block;margin-inline-start:16px;color:var(--dark);text-decoration:underline;text-underline-offset:3px}
+.whatsapp-chat{position:fixed;z-index:12;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:10px 18px;background:#08784b;color:white;border-radius:40px;box-shadow:0 4px 18px #071e3433;font-weight:700;line-height:1.4}
+.whatsapp-chat:hover{background:#075e44}
+.whatsapp-chat small{display:block;font-size:.77rem;font-weight:500}
+.footer:has(+ .whatsapp-chat){padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+@media(max-width:640px){
+  .whatsapp-chat{padding:11px;right:12px}
+  .whatsapp-chat span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+}
