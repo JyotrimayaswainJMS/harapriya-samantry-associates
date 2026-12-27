@@ -7,6 +7,11 @@ import {photoFor} from './photos';
 
 import Testimonials from './components/Testimonials';
 import Articles from './components/Articles';
+import {firm} from './config/firm';
+
+for (const [key,value] of Object.entries(firm.colors)) document.documentElement.style.setProperty('--'+key,value);
+document.querySelector('link[rel="icon"]').href=firm.logo;
+const Portal=React.lazy(()=>import('./portal/Portal'));
 
 const query = new URLSearchParams(location.search);
 const article = query.get('article');
@@ -14,12 +19,12 @@ const navIds=['home','practice','about','team','credentials','articles','contact
 const practiceIcons=[Scale,Gavel,UsersRound,House,ShieldCheck,Building2];
 const credIcons=[GraduationCap,FileText,Clock,Landmark];
 const contactIcons=[MapPin,Phone,Mail,Clock];
-const logo='./assets/hs-emblem.png';
+const logo=firm.logo;
 const heroPhotos={portrait:'our-team-1.jpg',team:'08-1024x768.jpg',court:'images.jpg',office:'images (1).jpg'};
 function PhotoSlot({name,label,Icon=Camera,className=''}){ const photo=photoFor(name) ?? (name==='team' ? import.meta.env.BASE_URL + 'images/slider/' + heroPhotos.team : null);return photo?<img className={'client-photo '+className} src={photo} alt={label.replace(/ pending$/,'')}/>:<div className={'photo-slot '+className}><Icon size={70} strokeWidth={1.15}/><span>{label}</span></div>; }
 
 function App(){
- const [lang,setLang]=useState(query.get('lang')==='or'?'or':'en'),[slide,setSlide]=useState(0),[menu,setMenu]=useState(false),[active,setActive]=useState(article?'articles':'home'),[modal,setModal]=useState(null);
+ const [lang,setLang]=useState(firm.languages.find(l=>l===query.get('lang'))||firm.languages[0]),[slide,setSlide]=useState(0),[menu,setMenu]=useState(false),[active,setActive]=useState(article?'articles':'home'),[modal,setModal]=useState(null);
  const homeLink=id=>(article?(lang==='or'?'?lang=or':'./'):'')+'#'+id;
  const dialogRef=useRef(null);
  const [playing,setPlaying]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false);
@@ -36,17 +41,19 @@ function App(){
  const s=t.hero[slide];
  useEffect(()=>{if(article||!playing||hovered||focused)return;const timer=setInterval(()=>setSlide(n=>(n+1)%t.hero.length),5000);return()=>clearInterval(timer)},[playing,hovered,focused,slide,t.hero.length]);
  return <>
-  <div className="preview-banner">{t.demo}</div>
+  <div className="preview-banner">{t.demo}
+    {firm.features.portal && <a className="staff-entry" href={'?staff&lang='+lang}>{lang==='or'?'କର୍ମଚାରୀ ଲଗଇନ୍':'Staff Login'}</a>}
+  </div>
   <header className="header">
    <div className="header-inner wrap">
     <a href={homeLink('home')} onClick={e=>go(e,'home')} className="brand" aria-label={t.brand+' '+t.associates}>
-      <img src={logo} alt="HS law firm emblem"/>
+      <img src={logo} alt={firm.name}/>
       <div><strong>{t.brand}</strong><span>{t.associates}</span></div>
     </a>
     <nav className={menu?'nav open':'nav'} aria-label="Main navigation">
       {navIds.map((id,i)=><a key={id} className={active===id?'active':''} href={homeLink(id)} onClick={e=>go(e,id)}>{t.nav[i]}</a>)}
     </nav>
-    <button className="language" onClick={()=>{setLang(l=>l==='en'?'or':'en');setMenu(false)}} aria-label={'Switch language to '+t.lang}><Globe size={17}/>{t.lang}</button>
+    {firm.languages.length>1 && <button className="language" onClick={()=>{setLang(l=>firm.languages[(firm.languages.indexOf(l)+1)%firm.languages.length]);setMenu(false)}} aria-label={'Switch language to '+t.lang}><Globe size={17}/>{t.lang}</button>}
     <button className="menu-toggle" aria-label={menu?t.close:t.menu} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button>
    </div>
   </header>
@@ -122,4 +129,8 @@ function App(){
  </>;
 }
 
-createRoot(document.getElementById('root')).render(<App/>);
+createRoot(document.getElementById('root')).render(
+  firm.features.portal && query.has('staff')
+    ? <React.Suspense fallback="Opening staff demo…"><Portal firm={firm} home={query.get('lang')==='or'?'?lang=or':'./'}/></React.Suspense>
+    : <App/>
+);
