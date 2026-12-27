@@ -7,6 +7,7 @@ import {photoFor} from './photos';
 
 import Testimonials from './components/Testimonials';
 import Articles from './components/Articles';
+import Copyright from './components/Copyright';
 import {firm} from './config/firm';
 
 for (const [key,value] of Object.entries(firm.colors)) document.documentElement.style.setProperty('--'+key,value);
@@ -121,7 +122,7 @@ function App(){
     </>}
   </main>
   <footer className="footer">
-   <div className="wrap footer-inner"><div><strong>{t.copyright}</strong><span>{t.developed}</span></div><div className="footer-links"><button onClick={()=>setModal('disclaimer')}>{t.disclaimer}</button><button onClick={()=>setModal('privacy')}>{t.privacy}</button></div></div>
+   <div className="wrap footer-inner"><div><strong><Copyright name={t.copyright} lang={lang}/></strong><span>{t.developed}</span></div><div className="footer-links"><button onClick={()=>setModal('disclaimer')}>{t.disclaimer}</button><button onClick={()=>setModal('privacy')}>{t.privacy}</button></div></div>
   </footer>
   <dialog ref={dialogRef} onCancel={()=>setModal(null)} onClose={()=>setModal(null)} onClick={e=>{if(e.target===dialogRef.current)setModal(null)}}>
    <div className="dialog-content"><div className="dialog-head"><h2>{modal==='privacy'?t.privacy:t.disclaimer}</h2><button onClick={()=>setModal(null)} aria-label={t.close}><X/></button></div><p>{modal==='privacy'?t.privacyText:t.disclaimerText}</p><button className="primary-button" onClick={()=>setModal(null)}>{t.close}</button></div>

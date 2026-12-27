@@ -68,3 +68,4 @@
 .qp-filters label { display:flex; align-items:center; gap:6px }
 .qp .qp-story summary small:last-child { display:block; margin-top:4px }
 .qp .qp-row { overflow-wrap:anywhere }
+.qp-copyright { text-align:center; font-size:.82rem; color:var(--muted); padding:20px 12px }

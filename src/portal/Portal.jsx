@@ -6,6 +6,7 @@ import {mockRepositories} from '../core/repositories';
 import {portalService} from '../core/services';
 import './portal.css';
 import ArticleLibrary from './ArticleLibrary';
+import Copyright from '../components/Copyright';
 import {DemoWorkspace,Overview} from './DemoWorkspace';
 
 const icons = {dashboard:LayoutDashboard,articles:Newspaper,cases:BriefcaseBusiness,
@@ -39,6 +40,7 @@ function Login({firm,home,users,login,busy}) {
         <span>{person.name}<small>{profile(person)}</small></span><ArrowRight size={18}/>
       </button>)}
       <a className="qp-back" href={home}>Return to public website</a>
+      <footer className="qp-copyright"><Copyright name={firm.name}/></footer>
     </div>
   </main>;
 }
@@ -165,6 +167,7 @@ export default function Portal({firm,home}) {
         <h1>{page?.label || 'Access unavailable'}</h1>
         <Workspace {...{page,state,busy,firm}} change={(id,value)=>run(()=>service.setAdmin(id,value))}/>
       </main>
+      <footer className="qp-copyright"><Copyright name={firm.name}/></footer>
     </div>
   </div>;
 }
