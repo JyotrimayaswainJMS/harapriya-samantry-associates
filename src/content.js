@@ -1,5 +1,6 @@
 export const translations = {
  en: {
+   whatsappMessage: "Hello, I’d like to book a legal consultation. Could you please share your available times and consultation fee?",
    demo: "Design preview — sample information awaiting client approval",
    brand: "Adv. Harapriya Samantry",
    associates: "& Associates",
@@ -35,6 +36,7 @@ export const translations = {
    close:"Close", previous:"Previous slide", next:"Next slide", menu:"Open navigation", lang:"Odia"
  },
  or: {
+   whatsappMessage: "ନମସ୍କାର, ମୁଁ ଆଇନଗତ ପରାମର୍ଶ ପାଇଁ ସମୟ ନେବାକୁ ଚାହୁଁଛି। ଦୟାକରି କେଉଁ ସମୟରେ ଭେଟିପାରିବି ଓ ପରାମର୍ଶ ଶୁଳ୍କ କେତେ ଜଣାଇବେ କି?",
    demo:"ଡିଜାଇନ୍ ପୂର୍ବାବଲୋକନ — ନମୁନା ତଥ୍ୟ ଅନୁମୋଦନ ଅପେକ୍ଷାରେ",
    brand:"ଅଧିବକ୍ତା ହରପ୍ରିୟା ସାମନ୍ତରାୟ", associates:"ଏବଂ ସହଯୋଗୀ",
    nav:["ମୁଖ୍ୟ ପୃଷ୍ଠା","ଆଇନ ଅଭ୍ୟାସ","ପରିଚୟ","ଆମ ଦଳ","ଯୋଗ୍ୟତା","ପ୍ରବନ୍ଧ ଓ ବ୍ଲଗ୍","ଯୋଗାଯୋଗ"],

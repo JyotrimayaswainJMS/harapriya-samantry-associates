@@ -124,7 +124,7 @@ function App(){
   <footer className="footer">
    <div className="wrap footer-inner"><div><strong><Copyright name={t.copyright} lang={lang}/></strong><span>{t.developed}</span></div><div className="footer-links"><button onClick={()=>setModal('disclaimer')}>{t.disclaimer}</button><button onClick={()=>setModal('privacy')}>{t.privacy}</button></div></div>
   </footer>
-  {firm.whatsapp && <a className="whatsapp-chat" href={'https://wa.me/'+firm.whatsapp.replace(/\D/g,'')}
+  {firm.whatsapp && <a className="whatsapp-chat" href={'https://wa.me/'+firm.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t.whatsappMessage)}
     target="_blank" rel="noopener noreferrer" title={'WhatsApp · '+firm.whatsapp}>
     <svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" fill="currentColor">
       <path fill="none" stroke="currentColor" strokeWidth="2.2" d="M5.1 22.5a12.8 12.8 0 1 1 4.6 4.5L3 29z"/>
