@@ -3,7 +3,7 @@ export const translations = {
    demo: "Design preview — sample information awaiting client approval",
    brand: "Adv. Harapriya Samantry",
    associates: "& Associates",
-   nav: ["Home","Practice Areas","About","Our Team","Credentials","Contact"],
+   nav: ["Home","Practice Areas","About","Our Team","Credentials","Articles & Blogs","Contact"],
    hero: [
      {photo:"portrait", eyebrow:"ADV. HARAPRIYA SAMANTRY & ASSOCIATES", heading:"Law. Justice.\nIntegrity.", sub:"Professional legal practice with a focus on ethical representation, confidentiality and the rule of law.", cta:"View advocate profile", link:"#about"},
      {photo:"team", eyebrow:"OUR LEGAL TEAM", heading:"Meet our\nassociates.", sub:"Learn about the firm’s advocates and their professional profiles.", cta:"View the team", link:"#team"},
@@ -22,8 +22,7 @@ export const translations = {
      ["Consumer Law","Consumer complaints and dispute resolution."],
      ["Corporate Law","Commercial agreements and corporate legal matters."]
    ],
-   aboutEyebrow:"ABOUT THE ADVOCATE", aboutTitle:"Adv. Harapriya Samantry", aboutSub:"Advocate · Bhubaneswar, Odisha", aboutText:"The proposed website introduces the advocate’s professional background and practice in a clear, accessible way. A verified biography will be added following client approval.", aboutNote:"Professional photograph and biography awaiting confirmation.",
-   placeholder:"Advocate photograph pending",
+   aboutEyebrow:"ABOUT THE ADVOCATE", aboutTitle:"Adv. Harapriya Samantry", aboutSub:"Advocate · Bhubaneswar, Odisha", aboutText:"The proposed website introduces the advocate’s professional background and practice in a clear, accessible way. A verified biography will be added following client approval.", aboutNote:"Professional biography awaiting client approval",
    credentialsTitle:"Professional credentials",
    credentialsIntro:"Sample details shown for design review only.",
    credentials:[["Education","LL.B. · LL.M. (sample)"],["Bar Council enrolment","Odisha State Bar Council · Pending verification"],["Experience","10 years (sample)"],["Courts of practice","Orissa High Court · District & Sessions Court · Family Court (sample)"]],
@@ -38,7 +37,7 @@ export const translations = {
  or: {
    demo:"ଡିଜାଇନ୍ ପୂର୍ବାବଲୋକନ — ନମୁନା ତଥ୍ୟ ଅନୁମୋଦନ ଅପେକ୍ଷାରେ",
    brand:"ଅଧିବକ୍ତା ହରପ୍ରିୟା ସାମନ୍ତରାୟ", associates:"ଏବଂ ସହଯୋଗୀ",
-   nav:["ମୁଖ୍ୟ ପୃଷ୍ଠା","ଆଇନ ଅଭ୍ୟାସ","ପରିଚୟ","ଆମ ଦଳ","ଯୋଗ୍ୟତା","ଯୋଗାଯୋଗ"],
+   nav:["ମୁଖ୍ୟ ପୃଷ୍ଠା","ଆଇନ ଅଭ୍ୟାସ","ପରିଚୟ","ଆମ ଦଳ","ଯୋଗ୍ୟତା","ପ୍ରବନ୍ଧ ଓ ବ୍ଲଗ୍","ଯୋଗାଯୋଗ"],
    hero:[
     {photo:"portrait",eyebrow:"ଅଧିବକ୍ତା ହରପ୍ରିୟା ସାମନ୍ତରାୟ ଏବଂ ସହଯୋଗୀ",heading:"ଆଇନ। ନ୍ୟାୟ।\nନିଷ୍ଠା।",sub:"ନୈତିକତା, ଗୋପନୀୟତା ଓ ଆଇନର ଶାସନ ଉପରେ ଗୁରୁତ୍ୱ।",cta:"ପରିଚୟ ଦେଖନ୍ତୁ",link:"#about"},
     {photo:"team",eyebrow:"ଆମ ଆଇନ ଦଳ",heading:"ଆମ ସହଯୋଗୀଙ୍କ\nପରିଚୟ।",sub:"ଅଧିବକ୍ତା ଏବଂ ସେମାନଙ୍କ ବୃତ୍ତିଗତ ପରିଚୟ ବିଷୟରେ ଜାଣନ୍ତୁ।",cta:"ଆମ ଦଳ ଦେଖନ୍ତୁ",link:"#team"},
@@ -50,7 +49,7 @@ export const translations = {
    play:"ସ୍ଲାଇଡ୍ ଚଲାନ୍ତୁ",pause:"ସ୍ଲାଇଡ୍ ବିରତି",
    practiceEyebrow:"ଆଇନ ଅଭ୍ୟାସ",practiceTitle:"ଆଇନ ଅଭ୍ୟାସର କ୍ଷେତ୍ର",practiceIntro:"ଡିଜାଇନ୍ ପାଇଁ ନମୁନା ଅଭ୍ୟାସ କ୍ଷେତ୍ର। ପ୍ରକୃତ ବିବରଣୀ ଅଧିବକ୍ତାଙ୍କ ଦ୍ୱାରା ନିଶ୍ଚିତ ହେବ।",
    practices:[["ଦେୱାନୀ ଆଇନ","ଦେୱାନୀ ବିବାଦ ଓ ଚୁକ୍ତି।"],["ଫୌଜଦାରୀ ଆଇନ","ଫୌଜଦାରୀ ମାମଲା ଓ ଅଦାଲତ କାର୍ଯ୍ୟବିଧି।"],["ପାରିବାରିକ ଆଇନ","ବିବାହ ଓ ପାରିବାରିକ ବିବାଦ।"],["ସମ୍ପତ୍ତି ଆଇନ","ଜମି ଓ ସମ୍ପତ୍ତି ସମ୍ବନ୍ଧୀୟ ବିବାଦ।"],["ଉପଭୋକ୍ତା ଆଇନ","ଉପଭୋକ୍ତା ଅଭିଯୋଗ ଓ ବିବାଦ।"],["ବାଣିଜ୍ୟିକ ଆଇନ","ବାଣିଜ୍ୟିକ ଚୁକ୍ତି ଓ ଆଇନଗତ ବିଷୟ।"]],
-   aboutEyebrow:"ଅଧିବକ୍ତାଙ୍କ ପରିଚୟ",aboutTitle:"ଅଧିବକ୍ତା ହରପ୍ରିୟା ସାମନ୍ତରାୟ",aboutSub:"ଅଧିବକ୍ତା · ଭୁବନେଶ୍ୱର, ଓଡ଼ିଶା",aboutText:"ଏହି ପ୍ରସ୍ତାବିତ ୱେବସାଇଟ୍‌ରେ ଅଧିବକ୍ତାଙ୍କ ବୃତ୍ତିଗତ ପରିଚୟ ଦିଆଯିବ। ଅନୁମୋଦନ ପରେ ପ୍ରକୃତ ଜୀବନୀ ଯୋଡ଼ାଯିବ।",aboutNote:"ଫଟୋ ଓ ଜୀବନୀ ଅନୁମୋଦନ ଅପେକ୍ଷାରେ।",placeholder:"ଅଧିବକ୍ତାଙ୍କ ଫଟୋ ବାକି",
+   aboutEyebrow:"ଅଧିବକ୍ତାଙ୍କ ପରିଚୟ",aboutTitle:"ଅଧିବକ୍ତା ହରପ୍ରିୟା ସାମନ୍ତରାୟ",aboutSub:"ଅଧିବକ୍ତା · ଭୁବନେଶ୍ୱର, ଓଡ଼ିଶା",aboutText:"ଏହି ପ୍ରସ୍ତାବିତ ୱେବସାଇଟ୍‌ରେ ଅଧିବକ୍ତାଙ୍କ ବୃତ୍ତିଗତ ପରିଚୟ ଦିଆଯିବ। ଅନୁମୋଦନ ପରେ ପ୍ରକୃତ ଜୀବନୀ ଯୋଡ଼ାଯିବ।",aboutNote:"ବୃତ୍ତିଗତ ଜୀବନୀ ପାଇଁ ମକ୍କିଲଙ୍କ ଅନୁମୋଦନ ଅପେକ୍ଷାରେ।",
    credentialsTitle:"ବୃତ୍ତିଗତ ଯୋଗ୍ୟତା",credentialsIntro:"କେବଳ ଡିଜାଇନ୍ ସମୀକ୍ଷା ପାଇଁ ନମୁନା ତଥ୍ୟ।",credentials:[["ଶିକ୍ଷା","LL.B. · LL.M. (ନମୁନା)"],["ବାର୍ କାଉନସିଲ୍ ପଞ୍ଜୀକରଣ","ଓଡ଼ିଶା ରାଜ୍ୟ ବାର୍ କାଉନସିଲ୍ · ଯାଞ୍ଚ ବାକି"],["ଅଭିଜ୍ଞତା","୧୦ ବର୍ଷ (ନମୁନା)"],["ଅଦାଲତ","ଓଡ଼ିଶା ହାଇକୋର୍ଟ · ଜିଲ୍ଲା ଅଦାଲତ · ପରିବାର ଅଦାଲତ (ନମୁନା)"]],
    contactEyebrow:"କାର୍ଯ୍ୟାଳୟ ଓ ଯୋଗାଯୋଗ",contactTitle:"କାର୍ଯ୍ୟାଳୟ ସୂଚନା",contactText:"ପ୍ରକାଶନ ପୂର୍ବରୁ ଯାଞ୍ଚ ହୋଇଥିବା ଠିକଣା ଓ ଯୋଗାଯୋଗ ବିବରଣୀ ଏଠାରେ ଯୋଡ଼ାଯିବ।",contactItems:[["କାର୍ଯ୍ୟାଳୟ ଠିକଣା","ଭୁବନେଶ୍ୱର, ଓଡ଼ିଶା (ନମୁନା)"],["ଫୋନ୍ / ହ୍ୱାଟ୍ସଆପ୍","ନମ୍ବର ଅପେକ୍ଷାରେ"],["ଇମେଲ୍","harapriya@example.com (ନମୁନା)"],["କାର୍ଯ୍ୟାଳୟ ସମୟ","ନିଶ୍ଚିତ ହେବ"]],contactNote:"ଏହି ପୂର୍ବାବଲୋକନ କୌଣସି ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ବା ଅନୁରୋଧ ସଂଗ୍ରହ କରେ ନାହିଁ।",
    disclaimer:"ଅସ୍ୱୀକରଣ",privacy:"ଗୋପନୀୟତା",copyright:"ଅଧିବକ୍ତା ହରପ୍ରିୟା ସାମନ୍ତରାୟ ଏବଂ ସହଯୋଗୀ",developed:"Quaricorn ଦ୍ୱାରା ଡିଜାଇନ୍ ଓ ବିକଶିତ",

@@ -1,50 +1,57 @@
 import React,{useState,useEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Scale,Gavel,UsersRound,House,ShieldCheck,Building2,BookOpen,GraduationCap,Landmark,Clock,MapPin,Phone,Mail,Globe,Menu,X,ChevronLeft,ChevronRight,UserRound,FileText,Pause,Play,Camera} from 'lucide-react';
+import {Scale,Gavel,UsersRound,House,ShieldCheck,Building2,BookOpen,GraduationCap,Landmark,Clock,MapPin,Phone,Mail,Globe,Menu,X,ChevronLeft,ChevronRight,FileText,Pause,Play,Camera} from 'lucide-react';
 import {translations} from './content';
 import './styles.css';
 import {photoFor} from './photos';
-import ImageSlider from './components/ImageSlider';
 
-const navIds=['home','practice','about','team','credentials','contact'];
+import Testimonials from './components/Testimonials';
+import Articles from './components/Articles';
+
+const query = new URLSearchParams(location.search);
+const article = query.get('article');
+const navIds=['home','practice','about','team','credentials','articles','contact'];
 const practiceIcons=[Scale,Gavel,UsersRound,House,ShieldCheck,Building2];
 const credIcons=[GraduationCap,FileText,Clock,Landmark];
 const contactIcons=[MapPin,Phone,Mail,Clock];
 const logo='./assets/hs-emblem.png';
 const heroPhotos={portrait:'our-team-1.jpg',team:'08-1024x768.jpg',court:'images.jpg',office:'images (1).jpg'};
-function PhotoSlot({name,label,Icon=Camera,className=''}){ const photo=photoFor(name);return photo?<img className={'client-photo '+className} src={photo} alt={label.replace(/ pending$/,'')}/>:<div className={'photo-slot '+className}><Icon size={70} strokeWidth={1.15}/><span>{label}</span></div>; }
+function PhotoSlot({name,label,Icon=Camera,className=''}){ const photo=photoFor(name) ?? (name==='team' ? import.meta.env.BASE_URL + 'images/slider/' + heroPhotos.team : null);return photo?<img className={'client-photo '+className} src={photo} alt={label.replace(/ pending$/,'')}/>:<div className={'photo-slot '+className}><Icon size={70} strokeWidth={1.15}/><span>{label}</span></div>; }
 
 function App(){
- const [lang,setLang]=useState('en'),[slide,setSlide]=useState(0),[menu,setMenu]=useState(false),[active,setActive]=useState('home'),[modal,setModal]=useState(null);
+ const [lang,setLang]=useState(query.get('lang')==='or'?'or':'en'),[slide,setSlide]=useState(0),[menu,setMenu]=useState(false),[active,setActive]=useState(article?'articles':'home'),[modal,setModal]=useState(null);
+ const homeLink=id=>(article?(lang==='or'?'?lang=or':'./'):'')+'#'+id;
  const dialogRef=useRef(null);
  const [playing,setPlaying]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false);
  const t=translations[lang];
  useEffect(()=>{document.documentElement.lang=lang;},[lang]);
  useEffect(()=>{
-   const onScroll=()=>{let current='home'; for(const id of navIds){if(document.getElementById(id)?.getBoundingClientRect().top<160)current=id;}setActive(current)};
+   if(article)return;
+   const onScroll=()=>{let current='home'; for(const section of document.querySelectorAll('main section[id]')){if(section.getBoundingClientRect().top<160)current=section.id;}setActive(current)};
    window.addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>window.removeEventListener('scroll',onScroll);
  },[]);
  useEffect(()=>{if(modal&&!dialogRef.current.open)dialogRef.current.showModal();else if(!modal&&dialogRef.current.open)dialogRef.current.close()},[modal]);
- function go(e,id){e.preventDefault();setMenu(false);setActive(id);document.getElementById(id)?.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id)}
+ function go(e,id){if(article)return;e.preventDefault();setMenu(false);setActive(id);document.getElementById(id)?.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id)}
  function move(i){setSlide(s=>(s+i+t.hero.length)%t.hero.length)}
  const s=t.hero[slide];
- useEffect(()=>{if(!playing||hovered||focused)return;const timer=setInterval(()=>setSlide(n=>(n+1)%t.hero.length),5000);return()=>clearInterval(timer)},[playing,hovered,focused,slide,t.hero.length]);
+ useEffect(()=>{if(article||!playing||hovered||focused)return;const timer=setInterval(()=>setSlide(n=>(n+1)%t.hero.length),5000);return()=>clearInterval(timer)},[playing,hovered,focused,slide,t.hero.length]);
  return <>
   <div className="preview-banner">{t.demo}</div>
   <header className="header">
    <div className="header-inner wrap">
-    <a href="#home" onClick={e=>go(e,'home')} className="brand" aria-label={t.brand+' '+t.associates}>
+    <a href={homeLink('home')} onClick={e=>go(e,'home')} className="brand" aria-label={t.brand+' '+t.associates}>
       <img src={logo} alt="HS law firm emblem"/>
       <div><strong>{t.brand}</strong><span>{t.associates}</span></div>
     </a>
     <nav className={menu?'nav open':'nav'} aria-label="Main navigation">
-      {navIds.map((id,i)=><a key={id} className={active===id?'active':''} href={'#'+id} onClick={e=>go(e,id)}>{t.nav[i]}</a>)}
+      {navIds.map((id,i)=><a key={id} className={active===id?'active':''} href={homeLink(id)} onClick={e=>go(e,id)}>{t.nav[i]}</a>)}
     </nav>
     <button className="language" onClick={()=>{setLang(l=>l==='en'?'or':'en');setMenu(false)}} aria-label={'Switch language to '+t.lang}><Globe size={17}/>{t.lang}</button>
     <button className="menu-toggle" aria-label={menu?t.close:t.menu} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button>
    </div>
   </header>
   <main>
+    {article ? <Articles lang={lang} page={article}/> : <>
     <section className={'hero photo-hero hero-'+slide} id="home" aria-roledescription="carousel" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}>
      <div className="hero-overlay"></div>
      <div className="hero-photo" key={s.photo}><img className="client-photo" src={import.meta.env.BASE_URL + 'images/slider/' + encodeURIComponent(heroPhotos[s.photo])} alt=""/></div>
@@ -63,7 +70,15 @@ function App(){
        </div>
      </div>
     </section>
-    <ImageSlider lang={lang}/>
+    <section className="about section" id="about">
+     <div className="wrap about-grid">
+      <div className="profile-image">
+       <img src={import.meta.env.BASE_URL + 'images/slider/' + heroPhotos.portrait} alt={t.aboutTitle} width="500" height="500" loading="lazy"/>
+       <div className="profile-tag"><Scale size={26} strokeWidth={1.5}/><span>{t.brand}<small>{t.associates}</small></span></div>
+      </div>
+      <div className="profile-text"><p className="eyebrow">{t.aboutEyebrow}</p><h2>{t.aboutTitle}</h2><p className="profile-sub">{t.aboutSub}</p><div className="gold-rule"></div><p>{t.aboutText}</p><div className="profile-note"><BookOpen size={22} strokeWidth={1.5}/><p>{t.aboutNote}</p></div><a className="outline-button" href="#credentials" onClick={e=>go(e,'credentials')}>{t.credentialsTitle}</a></div>
+     </div>
+    </section>
     <section className="practice section" id="practice">
       <div className="wrap">
        <div className="practice-layout">
@@ -75,15 +90,6 @@ function App(){
         </div>
        </div>
       </div>
-    </section>
-    <section className="about section" id="about">
-     <div className="wrap about-grid">
-      <div className="profile-image">
-       <PhotoSlot name="portrait" label={t.placeholder} Icon={UserRound} className="profile-slot"/>
-       <div className="profile-tag"><Scale size={26} strokeWidth={1.5}/><span>{t.brand}<small>{t.associates}</small></span></div>
-      </div>
-      <div className="profile-text"><p className="eyebrow">{t.aboutEyebrow}</p><h2>{t.aboutTitle}</h2><p className="profile-sub">{t.aboutSub}</p><div className="gold-rule"></div><p>{t.aboutText}</p><div className="profile-note"><BookOpen size={22} strokeWidth={1.5}/><p>{t.aboutNote}</p></div><a className="outline-button" href="#credentials" onClick={e=>go(e,'credentials')}>{t.credentialsTitle}</a></div>
-     </div>
     </section>
     <section className="team section" id="team">
      <div className="wrap team-grid">
@@ -97,12 +103,15 @@ function App(){
        <div className="credentials-grid">{t.credentials.map(([label,val],i)=>{const Icon=credIcons[i]; return <article key={i}><Icon size={29} strokeWidth={1.5}/><h3>{label}</h3><p>{val}</p></article>})}</div>
       </div>
     </section>
+    <Articles lang={lang}/>
+    <Testimonials lang={lang}/>
     <section className="contact section" id="contact">
      <div className="wrap contact-grid">
       <div><p className="eyebrow">{t.contactEyebrow}</p><h2>{t.contactTitle}</h2><div className="gold-rule"></div><p>{t.contactText}</p><p className="contact-note">{t.contactNote}</p></div>
       <div className="contact-details">{t.contactItems.map(([label,value],i)=>{const Icon=contactIcons[i];return <div key={i}><Icon size={23} strokeWidth={1.7}/><span><strong>{label}</strong><p>{value}</p></span></div>})}</div>
      </div>
     </section>
+    </>}
   </main>
   <footer className="footer">
    <div className="wrap footer-inner"><div><strong>{t.copyright}</strong><span>{t.developed}</span></div><div className="footer-links"><button onClick={()=>setModal('disclaimer')}>{t.disclaimer}</button><button onClick={()=>setModal('privacy')}>{t.privacy}</button></div></div>
