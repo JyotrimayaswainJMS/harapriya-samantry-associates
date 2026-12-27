@@ -1,6 +1,6 @@
 export const firm = {
   firmId: 'hs-associates',
-  name: 'Harapriya Samantry & Associates',
+  name: 'Harapriya Samantray & Associates',
   logo: './assets/hs-emblem.png',
   whatsapp: '+91 9348153726',
   colors: { navy:'#080840', dark:'#003b71', blue:'#98bfe5', gold:'#bf974a' },
@@ -9,7 +9,7 @@ export const firm = {
     portal:true, dashboard:true, articles:true, cases:true, hearings:true,
     approvals:true, associates:true, workload:true, reports:true, audit:true, settings:true,
   },
-  owner: { id:'principal', name:'Harapriya Samantry' },
+  owner: { id:'principal', name:'Harapriya Samantray' },
   associates: [
     {id:'chinmaya', name:'Chinmaya'},
     {id:'bikash', name:'Bikash'},

@@ -1,4 +1,4 @@
-# Adv. Harapriya Samantry & Associates — Quaricorn MVP
+# Adv. Harapriya Samantray & Associates — Quaricorn MVP
 
 Private website preview. React + Vite, responsive CSS, Lucide icons. All professional details other than the client and firm name are placeholders. The hero uses illustrative legal imagery, not client photography. The Odia translation is a draft pending client review.
 

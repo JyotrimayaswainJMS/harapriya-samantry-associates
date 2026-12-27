@@ -2,11 +2,11 @@ export const translations = {
  en: {
    whatsappMessage: "Hello, I’d like to book a legal consultation. Could you please share your available times and consultation fee?",
    demo: "Design preview — sample information awaiting client approval",
-   brand: "Adv. Harapriya Samantry",
+   brand: "Adv. Harapriya Samantray",
    associates: "& Associates",
    nav: ["Home","Practice Areas","About","Our Team","Credentials","Articles & Blogs","Contact"],
    hero: [
-     {photo:"portrait", eyebrow:"ADV. HARAPRIYA SAMANTRY & ASSOCIATES", heading:"Law. Justice.\nIntegrity.", sub:"Professional legal practice with a focus on ethical representation, confidentiality and the rule of law.", cta:"View advocate profile", link:"#about"},
+     {photo:"portrait", eyebrow:"ADV. HARAPRIYA SAMANTRAY & ASSOCIATES", heading:"Law. Justice.\nIntegrity.", sub:"Professional legal practice with a focus on ethical representation, confidentiality and the rule of law.", cta:"View advocate profile", link:"#about"},
      {photo:"team", eyebrow:"OUR LEGAL TEAM", heading:"Meet our\nassociates.", sub:"Learn about the firm’s advocates and their professional profiles.", cta:"View the team", link:"#team"},
      {photo:"court", eyebrow:"COURTS & LEGAL PRACTICE", heading:"The practice\nof law.", sub:"Explore the firm’s areas of practice and professional credentials.", cta:"Explore practice areas", link:"#practice"},
      {photo:"office", eyebrow:"OFFICE INFORMATION", heading:"Our office.\nOur practice.", sub:"Find office information and verified professional contact details.", cta:"View office information", link:"#contact"},
@@ -23,14 +23,14 @@ export const translations = {
      ["Consumer Law","Consumer complaints and dispute resolution."],
      ["Corporate Law","Commercial agreements and corporate legal matters."]
    ],
-   aboutEyebrow:"ABOUT THE ADVOCATE", aboutTitle:"Adv. Harapriya Samantry", aboutSub:"Advocate · Bhubaneswar, Odisha", aboutText:"The proposed website introduces the advocate’s professional background and practice in a clear, accessible way. A verified biography will be added following client approval.", aboutNote:"Professional biography awaiting client approval",
+   aboutEyebrow:"ABOUT THE ADVOCATE", aboutTitle:"Adv. Harapriya Samantray", aboutSub:"Advocate · Bhubaneswar, Odisha", aboutText:"The proposed website introduces the advocate’s professional background and practice in a clear, accessible way. A verified biography will be added following client approval.", aboutNote:"Professional biography awaiting client approval",
    credentialsTitle:"Professional credentials",
    credentialsIntro:"Sample details shown for design review only.",
    credentials:[["Education","LL.B. · LL.M. (sample)"],["Bar Council enrolment","Odisha State Bar Council · Pending verification"],["Experience","10 years (sample)"],["Courts of practice","Orissa High Court · District & Sessions Court · Family Court (sample)"]],
    contactEyebrow:"OFFICE & CONTACT", contactTitle:"Office information", contactText:"Verified office and professional contact details will be displayed here before the website is launched.",
    contactItems:[["Office address","Bhubaneswar, Odisha (sample location)"],["Phone / WhatsApp","Awaiting confirmed number"],["Email","harapriya@example.com (sample)"],["Office timings","To be confirmed"]],
    contactNote:"This preview does not accept enquiries or collect personal information.",
-   disclaimer:"Disclaimer", privacy:"Privacy", copyright:"Adv. Harapriya Samantry & Associates", developed:"Designed & developed by Quaricorn",
+   disclaimer:"Disclaimer", privacy:"Privacy", copyright:"Adv. Harapriya Samantray & Associates", developed:"Designed & developed by Quaricorn",
    disclaimerText:"This is a private website design preview. Illustrative professional details are not verified and must not be relied on as legal information. The final website requires the advocate’s review and approval. Nothing on this preview constitutes legal advice or creates an advocate–client relationship.",
    privacyText:"This demonstration does not include an enquiry form, analytics integration or a database. It does not intentionally collect visitor information. Final privacy information must be reviewed before release.",
    close:"Close", previous:"Previous slide", next:"Next slide", menu:"Open navigation", lang:"Odia"
