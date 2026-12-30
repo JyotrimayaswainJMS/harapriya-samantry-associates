@@ -4,6 +4,7 @@ import {articles} from '../articles';
 import {translations} from '../content';
 import './Articles.css';
 import CardPages from './CardPages';
+import {origin,pagePath,libraryMeta} from '../routes';
 
 const labels = {
   en: {
@@ -39,6 +40,8 @@ function Cover({name}) {
 }
 
 function Share({title,url,t}){
+  const [nativeShare,setNativeShare]=React.useState(false);
+  useEffect(()=>setNativeShare(Boolean(navigator.share)),[]);
   const [status,setStatus]=React.useState('');
   async function send(native){
     try {
@@ -56,21 +59,23 @@ function Share({title,url,t}){
     <a target="_blank" rel="noopener noreferrer" href={'https://wa.me/?text='+encodeURIComponent(title+' '+url)}>WhatsApp</a>
     <a target="_blank" rel="noopener noreferrer" href={'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url)}>LinkedIn</a>
     <button onClick={()=>send(false)}>{t.copy}</button>
-    {navigator.share && <button onClick={()=>send(true)}>{t.more}</button>}
+    {nativeShare && <button onClick={()=>send(true)}>{t.more}</button>}
     <span role="status">{status}</span>
   </div>;
 }
 
 export default function Articles({lang, page}) {
   const t = labels[lang];
-  const link = slug => '?article='+slug+(lang==='or'?'&lang=or':'');
+  const link = slug => import.meta.env.MODE==='media-review'
+    ? (slug?'?article='+slug+(lang==='or'?'&lang=or':''):(lang==='or'?'?lang=or':'?')) : pagePath(lang,slug);
   const entry = articles.find(item => item.slug === page);
   const story = entry?.[lang];
+  const next = articles[(articles.indexOf(entry)+1)%articles.length];
   const Heading = page ? 'h1' : 'h2';
   useEffect(()=>{
     if (!page) return;
-    document.title = [story?.title ?? t.title, translations[lang].copyright].join(' | ');
-    document.querySelector('meta[name="description"]').content=story?.summary ?? t.intro;
+    document.title = [story?.title ?? libraryMeta[lang].title, translations[lang].copyright].join(' | ');
+    document.querySelector('meta[name="description"]').content=story?.summary ?? libraryMeta[lang].description;
   },[page,story,t,lang]);
 
   return <section id="articles" className="section articles">
@@ -84,7 +89,7 @@ export default function Articles({lang, page}) {
           <Cover name={entry.cover}/>
           {story.paragraphs.map(text=><p className="article-body" key={text}>{text}</p>)}
           <a className="article-link" href={entry.source} target="_blank" rel="noopener noreferrer">{t.source} · {new URL(entry.source).hostname} ↗</a>
-          <Share key={lang} title={story.title} t={t} url={new URL(link(entry.slug),location.href).href}/>
+          <Share key={lang} title={story.title} t={t} url={origin+pagePath(lang,entry.slug)}/>
         </article>
       </> : <>
         <div className="articles-heading">
@@ -108,6 +113,15 @@ export default function Articles({lang, page}) {
         </CardPages>
       </>}
       <p className="article-disclaimer">{t.disclaimer}</p>
+      {page && <div className="guide-links">
+        {story ? <a className="article-link" href={link(next.slug)}>
+          {lang==='or'?'ପରବର୍ତ୍ତୀ ପ୍ରବନ୍ଧ':'Next article'} · {next[lang].title}
+        </a> : <details>
+          <summary>{lang==='or'?'ବିଷୟ ଅନୁସାରେ ସମସ୍ତ ପ୍ରବନ୍ଧ':'All articles by topic'}</summary>
+          <ul>{articles.map(item=><li key={item.slug}><a href={link(item.slug)}>{item[lang].category} · {item[lang].title}</a></li>)}</ul>
+        </details>}
+        <a className="article-link" href={link(null)+'#contact'}>{translations[lang].contact} · {translations[lang].base}</a>
+      </div>}
     </div>
   </section>;
 }

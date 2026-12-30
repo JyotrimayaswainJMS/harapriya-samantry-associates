@@ -1,4 +1,8 @@
 .articles { background: #f6f9fd; }
+.guide-links { display:grid;gap:20px;margin-top:24px;color:var(--navy) }
+.guide-links summary { cursor:pointer;font-weight:700 }
+.guide-links li { margin:12px 0 }
+.guide-links a:hover { text-decoration:underline }
 .articles, .testimonials { overflow-wrap: anywhere; }
 .card-pages, .article-share {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px; color:var(--navy)}
 .card-pages {justify-content:center; font-variant-numeric:tabular-nums}

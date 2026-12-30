@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build",
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/staff/:path*",
+      "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+    },
+    {
+      "source": "/",
+      "has": [{"type": "query", "key": "staff"}],
+      "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+    }
+  ]
+}

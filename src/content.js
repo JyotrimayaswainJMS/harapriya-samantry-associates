@@ -2,7 +2,7 @@ export const translations = {
   en: {
     brand:'Adv. Harapriya Samantaray', associates:'& Associates',
     copyright:'Adv. Harapriya Samantaray & Associates',
-    description:'Adv. Harapriya Samantaray has practised law in Odisha since 1995. Her work extends to advocate welfare, women’s leadership in law and public legal education.',
+    description:'Adv. Harapriya Samantaray has practised law since 1995. Find her Bhubaneswar office contact details, professional profile and legal guides in English and Odia.',
     nav:['Profile','Journey','Leadership','Activities','Community','Media','Articles & Blogs','Contact'],
     navLabel:'Main navigation', mediaNav:'Videos & Media', staff:'Staff Login',
     hero:[

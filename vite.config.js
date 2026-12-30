@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins:[react()],
-  base:'./',
+  base:'/',
   server:{host:'127.0.0.1',port:4398},
   // Ship imported media only. The legacy public library stays out of dist.
   build:{copyPublicDir:false},

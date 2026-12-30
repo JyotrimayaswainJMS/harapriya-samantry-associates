@@ -6,7 +6,11 @@ The React and Vite application includes a bilingual public profile, a legal arti
 
 - Run `npm install` and `npm run dev`.
 - Run `node --test tests/portal.test.js tests/experience.test.js` and `npm run build`.
-- Article URLs use `?article=all` or an article slug. The staff area uses `?staff` and module hashes. Legacy practice, team and credential anchors remain available.
+- Use `/articles/`, `/or/articles/` and `/staff/`. Legacy article and staff query links remain available.
+
+## Search
+
+Run `npm run build` to generate complete bilingual HTML, sitemap.xml and robots.txt. A plain Vite build skips the HTML generation step. Run `node --test tests/seo.test.js` after building. Set the canonical origin in src/routes.js if the public domain changes. After publication, submit /sitemap.xml in the verified Google Search Console property and inspect both homepages and an article in each language. Track impressions and clicks by query, page and language. Keep private data and client messages out of analytics.
 
 ## Website media
 

@@ -1,5 +1,8 @@
 import React,{useState,useEffect,useRef} from 'react';
-import {createRoot} from 'react-dom/client';
+import {createRoot,hydrateRoot} from 'react-dom/client';
+import {pagePath,readRoute} from './routes';
+import {articles} from './articles';
+import logo from './assets/hs.svg?no-inline';
 import {Phone,Globe,Menu,X,ChevronLeft,ChevronRight,Pause,Play} from 'lucide-react';
 import {translations} from './content';
 import './styles.css';
@@ -11,21 +14,22 @@ import './career.css';
 import {firm} from './config/firm';
 import {media} from './media';
 
-for (const [key,value] of Object.entries(firm.colors)) document.documentElement.style.setProperty('--'+key,value);
-document.querySelector('link[rel="icon"]').href=firm.logo;
-const Portal=React.lazy(()=>import('./portal/Portal'));
-
-const query = new URLSearchParams(location.search);
-const review = import.meta.env.MODE === 'media-review' ? window.__MEDIA_PROOF__ : media;
-const article = query.get('article');
+const offline = import.meta.env.MODE === 'media-review';
+const review = offline ? window.__MEDIA_PROOF__ : media;
 const navIds=['about','journey','leadership','activities','social','media','articles','contact'];
-const logo=firm.logo;
 
-function App(){
- const [lang,setLang]=useState(firm.languages.find(l=>l===query.get('lang'))||firm.languages[0]),[slide,setSlide]=useState(0),[menu,setMenu]=useState(false),[active,setActive]=useState(article?'articles':'home'),[modal,setModal]=useState(null);
- const homeLink=id=>(article?(lang==='or'?'?lang=or':location.pathname):'')+'#'+id;
+export function App({lang:initialLang,article}){
+ const [lang,setLang]=useState(initialLang),[slide,setSlide]=useState(0),[menu,setMenu]=useState(false),[active,setActive]=useState(article?'articles':'home'),[modal,setModal]=useState(null);
+ const homeLink=id=>(article?(offline?(lang==='or'?'?lang=or':'?'):pagePath(lang)):'')+'#'+id;
+ function switchLanguage(){
+   const next=lang==='or'?'en':'or';
+   if(!offline) return location.assign(pagePath(next,article)+location.hash);
+   setLang(next);
+   setMenu(false);
+ }
  const dialogRef=useRef(null);
- const [playing,setPlaying]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false);
+ const [playing,setPlaying]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false);
+ useEffect(()=>setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches),[]);
  const t=translations[lang];
  useEffect(()=>{
    document.documentElement.lang=lang;
@@ -56,7 +60,7 @@ function App(){
     <nav className={menu?'nav open':'nav'} aria-label={t.navLabel}>
       {navIds.map((id,i)=><a key={id} className={active===id?'active':''} href={homeLink(id)} onClick={e=>go(e,id)}>{id==='media' && review?.videos ? t.mediaNav : t.nav[i]}</a>)}
     </nav>
-    {firm.languages.length>1 && <button className="language" onClick={()=>{setLang(l=>firm.languages[(firm.languages.indexOf(l)+1)%firm.languages.length]);setMenu(false)}} aria-label={t.switchLanguage}><Globe size={17}/>{t.lang}</button>}
+    {firm.languages.length>1 && <button className="language" onClick={switchLanguage} aria-label={t.switchLanguage}><Globe size={17}/>{t.lang}</button>}
     <button className="menu-toggle" aria-label={menu?t.close:t.menu} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button>
    </div>
   </header>
@@ -64,7 +68,7 @@ function App(){
     {article ? <Articles lang={lang} page={article}/> : <>
     <section className={'hero photo-hero hero-'+slide} id="home" aria-roledescription="carousel" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}>
      <div className="hero-overlay"></div>
-     {image && <div className="hero-photo" key={s.photo}><img className="client-photo" src={image.src} style={{objectPosition:image.position}} alt={t.alt[s.photo]}/></div>}
+     {image && <div className="hero-photo" key={s.photo}><img className="client-photo" fetchPriority="high" src={image.src} style={{objectPosition:image.position}} alt={t.alt[s.photo]}/></div>}
      <div className="hero-inner wrap">
        <div className="hero-copy" key={slide+'-'+lang}>
         <p className="eyebrow hero-eyebrow">{s.eyebrow}</p>
@@ -92,7 +96,7 @@ function App(){
     </>}
   </main>
   <footer className="footer">
-   <div className="wrap footer-inner"><div><strong><Copyright name={t.copyright} lang={lang}/></strong><span>{t.developed}</span></div><div className="footer-links">{firm.features.portal && <a className="staff-entry" href={"?staff&lang="+lang}>{t.staff}</a>}<button onClick={()=>setModal('disclaimer')}>{t.disclaimer}</button><button onClick={()=>setModal('privacy')}>{t.privacy}</button></div></div>
+   <div className="wrap footer-inner"><div><strong><Copyright name={t.copyright} lang={lang}/></strong><span>{t.developed}</span></div><div className="footer-links">{firm.features.portal && <a className="staff-entry" href={offline?"?staff&lang="+lang:"/staff/?lang="+lang}>{t.staff}</a>}<button onClick={()=>setModal('disclaimer')}>{t.disclaimer}</button><button onClick={()=>setModal('privacy')}>{t.privacy}</button></div></div>
   </footer>
   {firm.whatsapp && <a className="whatsapp-chat" href={'https://wa.me/'+firm.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t.whatsappMessage)}
     target="_blank" rel="noopener noreferrer" title={'WhatsApp · '+firm.whatsapp}>
@@ -108,8 +112,22 @@ function App(){
  </div>;
 }
 
-createRoot(document.getElementById('root')).render(
-  firm.features.portal && query.has('staff')
-    ? <React.Suspense fallback="Opening staff demo…"><Portal firm={firm} home={query.get('lang')==='or'?'?lang=or':location.pathname}/></React.Suspense>
-    : <App/>
-);
+if (!import.meta.env.SSR) {
+  for (const [key,value] of Object.entries(firm.colors)) document.documentElement.style.setProperty('--'+key,value);
+  const root=document.getElementById('root');
+  const {lang,article,staff}=readRoute(location);
+  const path=pagePath(lang,article);
+  if (firm.features.portal && staff) {
+    document.querySelector('meta[name="robots"]')?.setAttribute('content','noindex,nofollow');
+    const Portal=React.lazy(()=>import('./portal/Portal'));
+    createRoot(root).render(<React.Suspense fallback="Opening staff demo…"><Portal firm={firm} home={offline?'?':pagePath(lang)}/></React.Suspense>);
+  } else if (!offline && article && article!=='all' && !articles.some(item=>item.slug===article)) {
+    location.replace(pagePath(lang,'all'));
+  } else if (!offline && location.pathname!==path && (article || lang==='or')) {
+    location.replace(path+location.hash);
+  } else {
+    const app=<App lang={lang} article={article}/>;
+    if(root.hasChildNodes()) hydrateRoot(root,app);
+    else createRoot(root).render(app);
+  }
+}

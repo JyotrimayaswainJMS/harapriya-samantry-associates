@@ -34,7 +34,7 @@ export default function Testimonials({lang}){
   const odia=lang==='or';
   const title=odia?'ମହକିଲଙ୍କ ମତାମତ':'Testimonials';
   return <section className="section testimonials" id="testimonials" aria-labelledby="testimonials-heading">
-    <div className="wrap">
+    <div className="wrap" data-nosnippet="">
       <h2 id="testimonials-heading">{title}</h2>
       <CardPages items={testimonials} lang={lang} label={title}>
         {review=><article key={review.en}>

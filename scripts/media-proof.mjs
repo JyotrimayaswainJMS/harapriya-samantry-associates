@@ -17,6 +17,9 @@ const {output}=await build({
 });
 const css=output.find(item=>item.fileName.endsWith('.css')).source;
 let js=output.find(item=>item.isEntry).code;
+for(const asset of output.filter(item=>item.fileName.endsWith('.svg'))){
+  js=js.replaceAll('/'+asset.fileName,'data:image/svg+xml;base64,'+Buffer.from(asset.source).toString('base64'));
+}
 const html=`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Adv. Harapriya Samantaray &amp; Associates, Bhubaneswar, Odisha.">
