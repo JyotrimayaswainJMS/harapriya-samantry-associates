@@ -9,13 +9,14 @@ import Copyright from './components/Copyright';
 import ProfessionalProfile from './components/ProfessionalProfile';
 import './career.css';
 import {firm} from './config/firm';
+import {media} from './media';
 
 for (const [key,value] of Object.entries(firm.colors)) document.documentElement.style.setProperty('--'+key,value);
 document.querySelector('link[rel="icon"]').href=firm.logo;
 const Portal=React.lazy(()=>import('./portal/Portal'));
 
 const query = new URLSearchParams(location.search);
-const review = import.meta.env.DEV || import.meta.env.MODE === 'media-review' ? window.__MEDIA_PROOF__ : null;
+const review = import.meta.env.MODE === 'media-review' ? window.__MEDIA_PROOF__ : media;
 const article = query.get('article');
 const navIds=['about','journey','leadership','activities','social','media','articles','contact'];
 const logo=firm.logo;
