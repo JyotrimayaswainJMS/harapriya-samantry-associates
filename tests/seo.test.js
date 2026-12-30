@@ -6,6 +6,12 @@ import {origin,pagePath,readRoute} from '../src/routes.js';
 
 const read=file=>readFileSync('dist/'+file,'utf8');
 
+test('the pre-rendered homepage retains Google Search Console verification',()=>{
+  const head=read('index.html').match(/<head>([\s\S]*?)<\/head>/i)[1];
+  assert.equal(head.match(/name="google-site-verification"/g)?.length,1);
+  assert(head.includes('<meta name="google-site-verification" content="HT_Faqvlf8SHhvUfradpwYDHgqPJct0fOs7xNZ0yk2M" />'));
+});
+
 test('each public URL has readable HTML, alternate languages and a unique canonical',()=>{
   const sitemap=read('sitemap.xml');
   const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
