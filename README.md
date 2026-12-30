@@ -1,29 +1,15 @@
-# Adv. Harapriya Samantray & Associates — Quaricorn MVP
+# Adv. Harapriya Samantaray & Associates
 
-Private website preview. React + Vite, responsive CSS, Lucide icons. All professional details other than the client and firm name are placeholders. The hero uses illustrative legal imagery, not client photography. The Odia translation is a draft pending client review.
+The React and Vite application includes a bilingual public profile, a legal article library and a simulated staff portal. The staff portal uses browser storage and must never contain real case records.
 
-## Local development
-```sh
-npm install
-npm run dev
-npm run build
-```
+## Development
 
-## Before external publication
-- Replace all sample facts, email, location, enrolment and qualifications in src/content.js.
-- Add the actual approved advocate photograph and verified contact links.
-- Review English and Odia text and applicable professional conduct requirements with the advocate.
-- Remove the preview status and noindex metadata only once approved.
-- Do not enable enquiry forms, WhatsApp contact, or a precise map without verified details and client approval.
+- Run `npm install` and `npm run dev`.
+- Run `node --test tests/portal.test.js tests/experience.test.js` and `npm run build`.
+- Article URLs use `?article=all` or an article slug. The staff area uses `?staff` and module hashes. Legacy practice, team and credential anchors remain available.
 
-## Homepage photo carousel
-The slider contains five photo slots: advocate portrait, legal team, court,
-office, and professional events. Each displays a clear placeholder until the
-client supplies an authentic image. Place approved images in `src/photos/`
-using the names in `src/photos/README.md`. The build automatically detects
-them. The portrait and team images are reused in their corresponding sections.
-Slides change every five seconds, with pause/play, previous/next, slide dots,
-hover/focus pausing, and reduced-motion support.
+## Private media workflow
 
-The site is a private demonstration; no real associate names, photos, or
-professional credentials have been assumed.
+Keep raw files, the audit and reviewed derivatives outside this repository. The default build uses a text-only profile and hero when photographs are unavailable. Vite builds referenced assets only. Do not place private material under public or src.
+
+Set PRIVATE_MEDIA_DIR in the ignored .env.local file to the external folder containing media.json and the programme-11 and programme-16 MP4 and JPEG pairs. Run npm run dev and open the printed 127.0.0.1 URL. For an offline copy run node scripts/media-proof.mjs with that directory as its argument. The standalone website-preview.html contains private media and must stay outside deployment.

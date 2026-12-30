@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 84">
+  <path fill="#142532" d="M3 3h74v51Q75 70 40 82Q5 70 3 54Z"/>
+  <path fill="none" stroke="#d6b16e" stroke-width="1.5" d="M8 8h64v45Q69 67 40 77Q11 67 8 53Z"/>
+  <path stroke="#d6b16e" stroke-width="1.6" d="M19 23h42m-21-8v12M26 23l-6 12h12zm28 0-6 12h12z"/>
+  <text x="40" y="61" fill="#fff9ed" text-anchor="middle" font-family="Georgia,serif" font-size="29">HS</text>
+</svg>

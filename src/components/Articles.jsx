@@ -1,18 +1,24 @@
 import React, {useEffect} from 'react';
 import {ArrowRight, ArrowLeft, Clock, Landmark, UsersRound, Scale, Files, Monitor, ShoppingBag} from 'lucide-react';
 import {articles} from '../articles';
+import {translations} from '../content';
 import './Articles.css';
+import CardPages from './CardPages';
 
 const labels = {
   en: {
     title: 'Articles & Blogs', all: 'View All Articles', read: 'Read Article',
-    sample: 'Sample content awaiting client review', time: '1 min read',
-    disclaimer: 'For educational purposes only. These fictional examples provide general legal information. For advice about your circumstances, consult a qualified legal professional.',
+    time: '1 min read',
+    intro: 'Everyday questions about rights, responsibilities and the law in India.',
+    disclaimer: 'These guides provide general legal information. For advice about your circumstances, consult an advocate.',
+    source:'Official source', share:'Share this article', copy:'Copy link', copied:'Link copied', more:'More apps',
   },
   or: {
     title: 'ପ୍ରବନ୍ଧ ଓ ବ୍ଲଗ୍', all: 'ସମସ୍ତ ପ୍ରବନ୍ଧ ଦେଖନ୍ତୁ', read: 'ପ୍ରବନ୍ଧ ପଢ଼ନ୍ତୁ',
-    sample: 'ନମୁନା ଲେଖା ମକ୍କିଲଙ୍କ ସମୀକ୍ଷା ଅପେକ୍ଷାରେ ଅଛି', time: 'ପଢ଼ିବା ସମୟ ୧ ମିନିଟ୍',
-    disclaimer: 'କେବଳ ଶିକ୍ଷା ଉଦ୍ଦେଶ୍ୟରେ। ଏହି କାଳ୍ପନିକ ଉଦାହରଣଗୁଡ଼ିକ ସାଧାରଣ ଆଇନଗତ ସୂଚନା ଦିଏ। ନିଜ ପରିସ୍ଥିତି ସମ୍ପର୍କରେ ପରାମର୍ଶ ପାଇଁ ଜଣେ ଯୋଗ୍ୟ ଅଧିବକ୍ତାଙ୍କ ସହ ଆଲୋଚନା କରନ୍ତୁ।',
+    time: 'ପଢ଼ିବା ସମୟ ୧ ମିନିଟ୍',
+    intro: 'ଦୈନନ୍ଦିନ ଜୀବନରେ ଆମ ଅଧିକାର, ଦାୟିତ୍ୱ ଓ ଆଇନକୁ ନେଇ କିଛି ପ୍ରଶ୍ନ।',
+    disclaimer: 'ଏଠାରେ ଆଇନ ସମ୍ପର୍କରେ ସାଧାରଣ ତଥ୍ୟ ଦିଆଯାଇଛି। ନିଜ ସମସ୍ୟା ପାଇଁ ଅଧିବକ୍ତାଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ।',
+    source:'ସରକାରୀ ତଥ୍ୟସୂତ୍ର', share:'ପ୍ରବନ୍ଧଟି ଅନ୍ୟମାନଙ୍କୁ ପଠାନ୍ତୁ', copy:'ଲିଙ୍କ୍ କପି କରନ୍ତୁ', copied:'ଲିଙ୍କ୍ କପି ହେଲା', more:'ଅନ୍ୟ ଆପ୍',
   },
 };
 
@@ -32,6 +38,29 @@ function Cover({name}) {
   </svg>;
 }
 
+function Share({title,url,t}){
+  const [status,setStatus]=React.useState('');
+  async function send(native){
+    try {
+      if(native) await navigator.share({title,url});
+      else {
+        await navigator.clipboard.writeText(url);
+        setStatus(t.copied);
+      }
+    } catch(error){
+      if(error.name!=='AbortError') setStatus(url);
+    }
+  }
+  return <div className="article-share">
+    <strong>{t.share}</strong>
+    <a target="_blank" rel="noopener noreferrer" href={'https://wa.me/?text='+encodeURIComponent(title+' '+url)}>WhatsApp</a>
+    <a target="_blank" rel="noopener noreferrer" href={'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url)}>LinkedIn</a>
+    <button onClick={()=>send(false)}>{t.copy}</button>
+    {navigator.share && <button onClick={()=>send(true)}>{t.more}</button>}
+    <span role="status">{status}</span>
+  </div>;
+}
+
 export default function Articles({lang, page}) {
   const t = labels[lang];
   const link = slug => '?article='+slug+(lang==='or'?'&lang=or':'');
@@ -39,8 +68,10 @@ export default function Articles({lang, page}) {
   const story = entry?.[lang];
   const Heading = page ? 'h1' : 'h2';
   useEffect(()=>{
-    if (page) document.title = [story?.title, t.title].filter(Boolean).join(' | ');
-  },[page,story,t]);
+    if (!page) return;
+    document.title = [story?.title ?? t.title, translations[lang].copyright].join(' | ');
+    document.querySelector('meta[name="description"]').content=story?.summary ?? t.intro;
+  },[page,story,t,lang]);
 
   return <section id="articles" className="section articles">
     <div className={story ? 'wrap article-detail' : 'wrap'}>
@@ -49,17 +80,19 @@ export default function Articles({lang, page}) {
         <article>
           <p className="article-meta">{story.category} <span><Clock size={15}/>{t.time}</span></p>
           <h1>{story.title}</h1>
-          <p className="article-review">{t.sample}</p>
+
           <Cover name={entry.cover}/>
           {story.paragraphs.map(text=><p className="article-body" key={text}>{text}</p>)}
+          <a className="article-link" href={entry.source} target="_blank" rel="noopener noreferrer">{t.source} · {new URL(entry.source).hostname} ↗</a>
+          <Share key={lang} title={story.title} t={t} url={new URL(link(entry.slug),location.href).href}/>
         </article>
       </> : <>
         <div className="articles-heading">
-          <div><Heading>{t.title}</Heading><p className="article-review">{t.sample}</p></div>
+          <div><Heading>{t.title}</Heading><p>{t.intro}</p></div>
           {!page && <a className="outline-button" href={link('all')}>{t.all} <ArrowRight size={18}/></a>}
         </div>
-        <div className="article-grid">
-          {(page ? articles : articles.slice(0,3)).map(item=>{
+        <CardPages items={articles} lang={lang} label={t.title}>
+          {item=>{
             const {category,title,summary}=item[lang];
             const CardTitle=page?'h2':'h3';
             return <article className="article-card" key={item.slug}>
@@ -71,8 +104,8 @@ export default function Articles({lang, page}) {
                 <a href={link(item.slug)} className="article-link" aria-label={t.read+' — '+title}>{t.read}<ArrowRight size={17}/></a>
               </div>
             </article>;
-          })}
-        </div>
+          }}
+        </CardPages>
       </>}
       <p className="article-disclaimer">{t.disclaimer}</p>
     </div>

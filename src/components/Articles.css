@@ -1,4 +1,11 @@
 .articles { background: #f6f9fd; }
+.articles, .testimonials { overflow-wrap: anywhere; }
+.card-pages, .article-share {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px; color:var(--navy)}
+.card-pages {justify-content:center; font-variant-numeric:tabular-nums}
+.card-pages button,.article-share :is(a,button) {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:white;border:1px solid var(--line);border-radius:24px;color:var(--navy);cursor:pointer}
+.card-pages button:hover,.article-share :is(a,button):hover {background:var(--navy);color:white}
+.article-share :is(a,button) {padding:8px 16px}
+.article-share strong,.article-share span {width:100%}
 .articles h1 { font-size: clamp(2rem,4vw,3.25rem); color: var(--navy); line-height: 1.24; }
 .articles-heading, .article-meta {
   display: flex;

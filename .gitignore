@@ -3,3 +3,6 @@ dist/
 *.local
 .env
 .env.*
+raw-media/
+media-audit/
+.media-review/
